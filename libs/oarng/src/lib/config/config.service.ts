@@ -69,6 +69,9 @@ export class ConfigurationService {
      * fetchConfg()) at application start-up.  
      */
     public getConfig<T extends Configuration>(): T {
+        if(this.config == null) {
+            console.error("ConfigurationService.getConfig(): configuration has not been loaded yet; " +"returning empty configuration");
+        }
         return (this.config ?? { }) as T;
     }
 
