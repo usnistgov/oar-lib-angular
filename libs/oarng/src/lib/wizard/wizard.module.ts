@@ -1,6 +1,5 @@
 import { NgModule }     from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ScrollPanelModule } from 'primeng/scrollpanel';
 import { PushingSidebarComponent } from './pushingsidebar.component';
 import { SlideoutColumnComponent } from './slideoutcol.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -11,7 +10,6 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 @NgModule({
     imports: [
         CommonModule,
-        ScrollPanelModule,
         FontAwesomeModule
     ],
     declarations: [
