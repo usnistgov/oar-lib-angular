@@ -3,7 +3,7 @@ import { AnyObj } from './types';
 /**
  * A wrapper class around data stored in a hierarchical object that eases access.  It provides two 
  * key features:
- *  * a get() function for accessing items deep in the hierarcy via dot-delimited name
+ *  * a get() function for accessing items deep in the hierarchy via dot-delimited name
  *  * the ability to specify a default if the parameter is not set.
  */
 export class NamedParameters {
@@ -38,7 +38,7 @@ export class NamedParameters {
      * @param param    the name of the desired parameter
      * @param default  the default value to return if a parameter with the given name
      *                 is not set or is null.  This overrides any default set at 
-     *                 construction time.  Do not set or set to undefined to explicity 
+     *                 construction time.  Do not set or set to undefined to explicitly 
      *                 defer to a construction-time default.
      */
     get<T>(param: string, defval?: T | null): T | null | undefined {

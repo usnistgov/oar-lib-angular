@@ -59,7 +59,7 @@ export class PushingSidebarComponent {
 
     /**
      * toggle whether the sidebar is visible.  When this is called, a change in
-     * in the visiblity of the sidebar will be animated (either opened or closed).
+     * the visibility of the sidebar will be animated (either opened or closed).
      */
     toggleSbarView() {
         this._sbarvisible = ! this._sbarvisible;

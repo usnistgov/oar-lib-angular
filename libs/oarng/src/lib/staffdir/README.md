@@ -18,7 +18,7 @@ could be added in the future.
   - [Update Your Configuration Data](#update-your-configuration-data)
   - [Import the `StaffDirModule`](#import-the-staffdirmodule)
   - [Inject `StaffDirectoryService` along side of the `AuthenticationService`](#inject-staffdirectoryservice-along-side-of-the-authenticationservice)
-  - [Set the Autentication Token](#set-the-autentication-token)
+  - [Set the Authentication Token](#set-the-authentication-token)
   - [Inject `StaffDirectoryService` Where You Need Suggestions](#inject-staffdirectoryservice-where-you-need-suggestions)
   - [Request an Index Asynchronously](#request-an-index-asynchronously)
   - [Look Up Full Record When User Selects a Suggestion](#look-up-full-record-when-user-selects-a-suggestion)
@@ -68,7 +68,7 @@ information to your configuration data.  In particular, add this `staffdir` prop
 The `StaffDirModule`, which defines the `StaffDirectoryService`, can be imported either in
 the root app module (`app.module.ts`) or in a more specific module or component where it will
 be used.  Because of the service's need for an authentication token, it is recommended that
-the module be imported in the same module or comonent where the `AuthModule` is imported.  
+the module be imported in the same module or component where the `AuthModule` is imported.  
 
 Thus, the import looks like this:
 
@@ -109,7 +109,7 @@ export class MyComponent {
 }
 ```
 
-### Set the Autentication Token
+### Set the Authentication Token
 
 In the same class where you added `StaffDirectoryService` as a dependency along with
 'AuthenticationService' is where you provide the authentication token to it.  In the code
@@ -147,8 +147,8 @@ import { SDSuggestion, SDSIndex, StaffDirectoryService } from 'oarng';
 })
 export class MyInputComponent {
 
-    index: SDIndex|null = null;
-    suggestions: SDSuggestions[] = []
+    index: SDSIndex|null = null;
+    suggestions: SDSuggestion[] = []
     selectedSuggestion: SDSuggestion|null = null;
     selectedRec: any = null;
 
@@ -206,7 +206,7 @@ into `this.selectedSuggestion` field and then retrieve the record using its `get
 method:
 
 ```javascript
-    this.selectSuggstion.getRecord().subscribe(
+    this.selectedSuggestion.getRecord().subscribe(
        rec => {
            this.selectedRec = rec;
        },
@@ -234,7 +234,7 @@ Running a MIDAS server locally as part of `oar-docker` has the advantage that it
 authentication service as well, allowing you to naturally test the use of an authentication
 token.
 
-To avoid problems site certificate validation, it is recommended that you set your front-end
+To avoid problems with site certificate validation, it is recommended that you set your front-end
 configuration to talk directly to the MIDAS DBIO container without going through the
 reverse-proxy server.  To do this, set your endpoint configuration as follows:
 
@@ -298,9 +298,9 @@ This is the use case that is addressed via the integration instructions above.  
 `StaffDirectoryService` addresses this use case with three logical steps:
 
   1. use `StaffDirectoryService.getPeopleIndexFor()` (or `getOrgsIndexFor()`) to request an
-     index (`SDIndex`) for records that match 2 or 3 characters.
+     index (`SDSIndex`) for records that match 2 or 3 characters.
   2. extract suggestions (`SDSuggestion[]`) from the index based on the text typed so far via
-     `SDIndex.getSuggestions()`.
+     `SDSIndex.getSuggestions()`.
   3. Resolve the user's selection into the full detailed record by calling the selected
      `SDSuggestion.getRecord()`.
 

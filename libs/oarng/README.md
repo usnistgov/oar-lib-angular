@@ -20,9 +20,9 @@ appVersion - the version of the current application.
 headLn1 - this is the first line of text right next to the NIST logo. Will be converted to upcase.
 headLn2 - this is the second line of text right next to the NIST logo. Will be converted to upcase.
 showUserIcon (MIDAS side only) - this is the switch that allow user to turn on/off the user icon. By default it's on (true).
-homeButtonLink - this is the URL of the home hutton. If provided, the home hutton will show up to the left side of the top-right menu. Otherwise the home button will be hidden.
+homeButtonLink - this is the URL of the home button. If provided, the home button will show up to the left side of the top-right menu. Otherwise the home button will be hidden.
 ```
-Both headers allow the calling component to add a custom menu next to the home nutton. The menu content must use class name "custom-navbar".
+Both headers allow the calling component to add a custom menu next to the home button. The menu content must use class name "custom-navbar".
 
 HTML code example:
 ```

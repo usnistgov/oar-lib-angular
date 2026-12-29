@@ -27,7 +27,7 @@ entire MIDAS DBIO back-end including a directory service.  See the README docume
 and [`docker/midasserver`](https://github.com/usnistgov/oar-pdr-py/blob/feature/people-service/docker/midasserver)
 directories, respectively, for further details in running the server.
 
-You will need to adjust the demo app's configuration depending on which server your run.  The
+You will need to adjust the demo app's configuration depending on which server you run.  The
 configuration is set in the demo's [`src/assets/config.json`](src/assets/config.json) file.
 If you run the `peopleserver`, the contents of this file should look like this:
 
@@ -77,7 +77,7 @@ suggestions do not come up but you only see the spinning icon, then there may be
 with the connection to the people server.  Check the browser's developer console for any
 error messages.
 
-You can use curl to test that your backend is working.  If are using the `peopleserver` as
+You can use curl to test that your backend is working.  If you are using the `peopleserver` as
 your backend, try this command to see if the service is working properly:
 
 ```bash
@@ -96,5 +96,5 @@ should be a JSON object and an HTTP status of 200; if not, consider these failur
   *  if a JSON object is returned but the message indicates an error (like there are 0
      records loaded), there may have been an error loading the service database (such as
      specifying the wrong data directory or having a missing data file).  Check the server
-     log by running `docker logs peopleserver` (or `docker logs midasserver` if your are
+     log by running `docker logs peopleserver` (or `docker logs midasserver` if you are
      running the `midasserver`) and look for error messages.
