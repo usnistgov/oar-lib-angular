@@ -4,7 +4,7 @@ It is typical for an Angular application to be driven by configuration data that
 run-time.  This data might include URL's to remote services or other web pages, or it might include
 parameters describing how to retrieve an authentication token.  Different parts of the application may
 require access to different pieces of the configuration.  And because the data should be set at run-time
-and _not_ build-time, this data should be packaged with the application, but rather retrieved separately
+and _not_ build-time, this data should not be packaged with the application, but rather retrieved separately
 from the application code itself.  It is useful, therefore, to have a service--i.e. a
 `ConfigurationService`--that can be injected into components and other services that need access to
 such data, all the while hiding the details of how the data was retrieved.
@@ -40,18 +40,18 @@ the [`ConfigModule`](config.model.ts) should be imported into at least one of th
 This can be either within each application's feature modules that need the configuration data (recommended
 for making the module dependency explicit) or within the application's root module (`app.module.ts`).  In
 either case, one global [`ConfigurationService`](config.service.ts) will get instantiated and shared
-across the whole application.  The import would look somehting like this:
+across the whole application.  The import would look something like this:
 
 ```javascript
 import { NgModule } from '@angular/core';
-include { ConfigModule } from 'oarng';
+import { ConfigModule } from 'oarng';
 
 @NgModule({
     imports: [ ConfigModule ],
     declarations:  [ MyComponent ],
     providers: [
-       MyService,      // some service that requires ConfigurationServie as a dependency
-       MyComponent     // some component that requires ConfigurationServie as a dependency
+       MyService,      // some service that requires ConfigurationService as a dependency
+       MyComponent     // some component that requires ConfigurationService as a dependency
     ]
 });
 export class MyModule { }
@@ -64,7 +64,7 @@ that needs access to configuration data.
 
 ```javascript
 import { Component } from '@angular/core';
-import { ConfigurationService' } from 'oarng';
+import { ConfigurationService } from 'oarng';
 
 @Component({
     ...
@@ -81,7 +81,7 @@ export Class MyComponent {
 ### Create a Default Configuration Data File
 
 Create a JSON file called `assets/config.json` to contain the default configuration data that you want
-when you are running in development mode.  Its contents should a single JSON object whose properties are
+when you are running in development mode.  Its contents should be a single JSON object whose properties are
 the configuration parameters that your application needs.  An example might look like this:
 
 ```javascript
@@ -140,7 +140,7 @@ Suppose you need a parameter called `baseURL`, you can:
 ```
 
 Note that this does not benefit from build-time type-checking.  In particular, you could accidentally
-misspell the parameter name which would result in a runtime error rather that the more preferred
+misspell the parameter name which would result in a runtime error rather than the more preferred
 build-time error.  With a little more set up, you can ensure a bit more type safety, as explained in the
 next section.
 
@@ -151,7 +151,7 @@ your application expects.  To do this, create an importable file (say, `config-m
 your interface definition:
 
 ```javascript
-import { Configruation } from 'oarng';
+import { Configuration } from 'oarng';
 
 export interface MyConfiguration extends Configuration {
 
@@ -178,7 +178,7 @@ Now we can take advantage of this interface for improved type-safety.  In the co
 that use the [`ConfigurationService`](config.service.ts), you should import your configuration model:
 
 ```javascript
-import { MyConfiguration } form './config-model';
+import { MyConfiguration } from './config-model';
 ```
 
 and then access parameters like this:
@@ -188,7 +188,7 @@ and then access parameters like this:
 
 If you misspell the parameter name, a build-time error will be raised.  If the configuration does not
 include the `baseURL` parameter, a run-time error is raised when this line is executed, unless you mark
-the parameter as optional (as in `baseURL? : string;`).  If your mark it as optional and it is not set,
+the parameter as optional (as in `baseURL? : string;`).  If you mark it as optional and it is not set,
 then `baseURL` will contain `undefined`.  
 
 ## Including Access to Software Version Information
@@ -227,6 +227,6 @@ the [`ConfigurationService`](config.service.ts).
 You may want to extend the [`ConfigurationService`](config.service.ts) to add more specialized methods.
 For an example of this, see the [`pdr-rpa-request`
 application](https://github.com/usnistgov/oar-pdr-angular/tree/integration/pdr-rpa/pdr-rpa-request) and
-its [specialized `ConfigurationSerivce`
+its [specialized `ConfigurationService`
 class](https://github.com/usnistgov/oar-pdr-angular/blob/integration/pdr-rpa/pdr-rpa-request/src/app/service/config.service.ts).
 

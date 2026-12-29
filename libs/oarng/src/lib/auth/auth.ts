@@ -73,7 +73,7 @@ export interface Credentials {
 
     /**
      * the UTC date when these credentials (specifically, the token) are no longer valid.  If there 
-     * is such an expiration time, it should be encoded into the token as well for evalution by services 
+     * is such an expiration time, it should be encoded into the token as well for evaluation by services 
      * requiring it.  An application may evaluate this time to determine if re-authentication is necessary.
      */
     expires? : Date;

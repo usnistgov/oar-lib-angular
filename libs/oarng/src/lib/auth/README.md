@@ -1,7 +1,7 @@
 # Common Authentication Service
 
 Some of the OAR front-end applications--namely, the various MIDAS Angular front-ends--need to authenticate
-the user before allowing them to create or update any assets.  In particular, such an applcation needs to:
+the user before allowing them to create or update any assets.  In particular, such an application needs to:
    * Send the user through a login process that proves who they are,
    * Access the user's identifier and other personal attributes (name, division, email address, etc.), and
    * Obtain an authenticated token that the application can pass on to other services.
@@ -16,7 +16,7 @@ application.
 
 This module provides an Angular front-end counterpart, an [`AuthenticationService`](./auth.service.ts), to
 the remote authentication service.  The [`AuthenticationService`](./auth.service.ts) hides many of the
-details of regarding how to log the user in while providing the user information and authentication token
+details regarding how to log the user in while providing the user information and authentication token
 it needs to operate on behalf of a user.  The [`AuthenticationService`](./auth.service.ts) requires some
 specific configuration data to operate; thus, it is dependent on the _oarng_
 [`ConfigurationService`](../config/config.service.ts).  Using an
@@ -84,7 +84,7 @@ The `auth` object supports two additional but optional parameters:
      browser should be redirected to in order to log the user in.  If not provided, a default
      based on the value of `serviceEndpoint` will be used.
    * `returnURL` -- the URL that the login page should redirect to after a successful login
-     to return the user to your application.  If not provided, the value of `window.locaiton.href`
+     to return the user to your application.  If not provided, the value of `window.location.href`
      will be used (which is usually what you want).
 
 ### Make `AuthenticationService` an Injectable Dependency
@@ -98,7 +98,7 @@ typically want to authenticate the user early in the application lifecycle, you 
 
 ```javascript
 import { Component } from '@angular/core';
-import { AuthenticationService' } from 'oarng';
+import { AuthenticationService } from 'oarng';
 
 @Component({
     ...
@@ -115,7 +115,7 @@ export Class AppComponent {
 ### Retrieve a `Credentials` Instance Where Needed
 
 Any component or service that needs authentication information and has the
-[`AuthenticationService`](./auth.service.ts) as a dependenty (via its constructor, as illustrated above)
+[`AuthenticationService`](./auth.service.ts) as a dependency (via its constructor, as illustrated above)
 can retrieve a [`Credentials`](auth.ts) object by calling the service's `getCredentials()` method, which
 returns an `Observable`.  For a component, this would typically be called via its `ngOnInit()` method.
 For example, you might cache the user's ID and authentication token for subsequent display and use:
@@ -123,7 +123,7 @@ For example, you might cache the user's ID and authentication token for subseque
 ```javascript
     ngOnInit(): void {
         ...
-        this.authervice.getCredentials().pipe(
+        this.authSvc.getCredentials().pipe(
             // cache the user ID
             tap(c => {
                 if (! c)

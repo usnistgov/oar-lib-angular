@@ -15,13 +15,13 @@ particular applications; these currently include:
         pages
       * midas-author -- the application for creating a data or software publication
 
-As software based on the the [Angular](https://angular.io/) application framework, the code is
+As software based on the [Angular](https://angular.io/) application framework, the code is
 written primarily in [Typescript](https://typescriptlang.org).
 
 ## Contents
 
 ```
-libs/oarng --> Angular library containing re-usuable modules
+libs/oarng --> Angular library containing re-usable modules
 demos/     --> Standalone applications that demonstrate some of the reusable modules
 scripts/   --> Tools for running the demonstrations and running all tests
 oar-build/ --> general oar build system support (do not customize)
@@ -49,7 +49,7 @@ complete listing of all dependencies.
 ### Acquiring prerequisites via Docker
 
 As an alternative to explicitly installing prerequisites to run the tests, the `docker` directory
-contains scripts for building a Docker container with all prerequites installed in a properly
+contains scripts for building a Docker container with all prerequisites installed in a properly
 configured environment.  Running the `docker/run.sh` script will build the containers (caching them
 locally), start the container, and put the user in a bash shell in the container.  From there, one
 can run applications or tests.
@@ -71,7 +71,7 @@ in ["Building and Testing Using Native Tools"](#building-and-testing-using-nativ
 
 ### Simple Building and Testing with OAR Tools
 
-As a standard OAR repository, the software products can be built by simply via the `makedist`
+As a standard OAR repository, the software products can be built simply via the `makedist`
 script, assuming the prerequisites are installed:
 
 ```
@@ -115,7 +115,7 @@ To install the Typescript compiler and all required Javascript modules, type:
   npm install --legacy-peer-deps
 ```
 
-This only needs to be done ncec, unless dependencies (as recorded in the `package.json` file) change.
+This only needs to be done once, unless dependencies (as recorded in the `package.json` file) change.
 
 To build the library, type:
 ```
@@ -138,14 +138,14 @@ To run the unit tests for both the library and the demos, type:
 
 This repository was set as a [multi-project Angular
 workspace](https://angular.io/guide/file-structure#multiple-projects) in order to host
-multiple libraries and demo applications.  The OARng libary (under `libs/oarng`) was
+multiple libraries and demo applications.  The OARng library (under `libs/oarng`) was
 [created as a library using the Angular CLI tool](https://angular.io/guide/creating-libraries).  
-Developers should consult the [Angular documentation on libaries](https://angular.io/guide/libraries)
+Developers should consult the [Angular documentation on libraries](https://angular.io/guide/libraries)
 for more information on how libraries are different from applications.
 
 To add a new module to the library:
   1.  Create a new module directory under `libs/oarng/src/lib`
-  2.  Copy in Angular class files contianing reusable Components, Services, Directives and
+  2.  Copy in Angular class files containing reusable Components, Services, Directives and
       Interfaces.
   3.  Create a module file (e.g. `mymod.module.ts`) in that directory for importing the
       classes as a whole.
